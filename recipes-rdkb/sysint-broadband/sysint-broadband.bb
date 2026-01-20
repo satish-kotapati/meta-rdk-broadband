@@ -157,6 +157,9 @@ do_install() {
     	if ${@bb.utils.contains('DISTRO_FEATURES', 'rdkb_extender', 'true', 'false', d)}; then
        		echo "rdkb_extender=true" >> ${D}${sysconfdir}/device.properties
     	fi
+        if ${@bb.utils.contains('DISTRO_FEATURES', 'no_utopia_ssh', 'true', 'false', d)}; then
+                echo "sshEnabled=false" >> ${D}${sysconfdir}/device.properties
+        fi
 
 	install -m 0644 ${S}/ntp-data-collector.service ${D}${systemd_unitdir}/system
         install -m 755 ${S}/ntp-data-collector.sh ${D}${base_libdir}/rdk
